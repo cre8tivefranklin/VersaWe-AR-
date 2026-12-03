@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Versawear • Passaic County Legal Aid Index & Community Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .arabic-text {
+      font-family: 'Cairo', sans-serif;
+      direction: rtl;
+    }
+    /* Smooth chevron rotation for native <details> collapsible sections */
+    details > summary {
+      list-style: none;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+    details[open] > summary .chevron {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-amber-400 selection:text-slate-950">
+
+  <!-- Top Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur border-b border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-red-600 to-amber-500 flex items-center justify-center font-black text-slate-950 text-sm shadow">
+          VW
+        </div>
+        <div>
+          <span class="font-black tracking-tight text-white text-base block leading-none">versawear.org</span>
+          <span class="text-[11px] text-slate-400 font-medium">Passaic County Legal Directory &amp; Community Hub</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- Admin Status Badge & Composer Toggle -->
+        <span id="admin-mode-badge" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-[11px] font-bold text-slate-400">
+          🔒 Reader Mode
+        </span>
+        <button type="button" id="toggle-composer-btn"
+           class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs shadow transition cursor-pointer">
+          <span id="top-admin-btn-label">🔑 Admin Post</span>
+        </button>
+
+        <!-- Instagram Link Button -->
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gradient-to-r from-fuchsia-600 via-pink-600 to-amber-500 hover:opacity-95 text-white font-bold text-xs shadow-lg transition">
+          <!-- Instagram SVG Icon -->
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+          <span>Instagram</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-6 space-y-8">
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 1 (TOP): VAST COLLAPSIBLE INDEX OF LAW FIRMS & LEGAL AID       -->
+    <!-- ===================================================================== -->
+    <section aria-labelledby="legal-index-heading" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-2xl">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-800 pb-4 mb-4">
+        <div>
+          <span class="inline-block bg-amber-500/15 text-amber-400 border border-amber-500/30 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-1.5">
+            Passaic County &amp; Northern NJ Legal Directory
+          </span>
+          <h1 id="legal-index-heading" class="text-xl sm:text-2xl font-black text-white tracking-tight">
+            Immigration Law Firms, Pro Bono &amp; Legal Aid Index
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">
+            Expand any category below or search by city (Paterson, Clifton, Passaic, Wayne), language, or service type.
+          </p>
+        </div>
+
+        <!-- Search & Expand/Collapse Controls -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
+          <input
+            type="search"
+            id="directory-search"
+            placeholder="Filter firms, hotlines, cities..."
+            class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 w-full sm:w-56"
+          />
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="expand-all-btn" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs transition cursor-pointer">
+              Expand All
+            </button>
+            <button type="button" id="collapse-all-btn" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs transition cursor-pointer">
+              Collapse All
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Collapsible Categories Stack -->
+      <div id="directory-accordion" class="space-y-3">
+
+        <!-- CATEGORY 1: 24/7 EMERGENCY DETENTION & RAPID RESPONSE HOTLINES -->
+        <details open class="directory-category group bg-slate-950/80 border border-red-900/50 rounded-xl overflow-hidden">
+          <summary class="flex items-center justify-between gap-3 p-3.5 sm:p-4 cursor-pointer bg-red-950/30 hover:bg-red-950/50 transition select-none">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2 py-0.5 rounded bg-red-600 text-white text-[10px] font-black uppercase">Urgent</span>
+              <h2 class="font-extrabold text-sm sm:text-base text-white">1. Emergency ICE Detention &amp; Rapid Response Hotlines (24/7)</h2>
+            </div>
+            <svg class="chevron w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </summary>
+          <div class="p-3.5 sm:p-4 grid grid-cols-1 md:grid-cols-2 gap-3 border-t border-slate-800/80">
+            <div class="directory-item p-3 rounded-xl bg-slate-900 border border-slate-800">
+              <h3 class="font-bold text-sm text-amber-400">NJ Alliance for Immigrant Justice (NJAIJ) Rapid Response</h3>
+              <p class="text-xs text-slate-300 mt-1">Statewide ICE raid verification, rapid response dispatch, and emergency legal referrals for Passaic County families.</p>
+              <p class="text-xs font-semibold text-white mt-2">Web: <a href="https://www.njimmigrantjustice.org" target="_blank" rel="noopener noreferrer" class="underline text-amber-300">njimmigrantjustice.org</a></p>
+            </div>
+            <div class="directory-item p-3 rounded-xl bg-slate-900 border border-slate-800">
+              <h3 class="font-bold text-sm text-amber-400">Legal Services of New Jersey (LSNJ) Detention &amp; Deportation Hotline</h3>
+              <p class="text-xs text-slate-300 mt-1">Free statewide legal advice and representation screening for detained immigrants and families facing removal.</p>
+              <p class="text-xs font-semibold text-white mt-2">Phone: <a href="tel:18885765529" class="underline text-amber-300">1-888-LSNJ-LAW (1-888-576-5529)</a></p>
+            </div>
+            <div class="directory-item p-3 rounded-xl bg-slate-900 border border-slate-800">
+              <h3 class="font-bold text-sm text-amber-400">EOIR Automated Immigration Court Case Information</h3>
+              <p class="text-xs text-slate-300 mt-1">24/7 automated status check for upcoming immigration court hearing dates, judge assignments, and decisions using A-Number.</p>
+              <p class="text-xs font-semibold text-white mt-2">Phone: <a href="tel:18008987180" class="underline text-amber-300">1-800-898-7180</a> • <a href="https://acis.eoir.justice.gov" target="_blank" rel="noopener noreferrer" class="underline text-amber-300">acis.eoir.justice.gov</a></p>
+            </div>
+            <div class="directory-item p-3 rounded-xl bg-slate-900 border border-slate-800">
+              <h3 class="font-bold text-sm text-amber-400">ICE Online Detainee Locator System (ODLS)</h3>
+              <p class="text-xs text-slate-300 mt-1">Locate someone detained by ICE (including Elizabeth Detention Center &amp; out-of-state transfers) via A-Number or full name + country of birth.</p>
+              <p class="text-xs font-semibold text-white mt-2">Web: <a href="https://locator.ice.gov" target="_blank" rel="noopener noreferrer" class="underline text-amber-300">locator.ice.gov</a></p>
+            </div>
+          </div>
+        </details>
+
+        <!-- CATEGORY 2: FREE & PRO BONO LEGAL AID ORGANIZATIONS (PASSAIC COUNTY & NJ) -->
+        <details class="directory-category group bg-slate-950/80 border border-slate-800 rounded-xl overflow-hidden">
+          <summary class="flex items-center justify-between gap-3 p-3.5 sm:p-4 cursor-pointer bg-slate-900/60 hover:bg-slate-900 transition select-none">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-black uppercase">Free / Pro Bono</span>
+              <h2 class="font-extrabold text-sm sm:text-base text-white">2. Free &amp; Pro Bono Legal Aid Organizations (Passaic County &amp; NJ)</h2>
+            </div>
+            <svg class="chevron w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </summary>
+          <div class="p-3.5 sm:p-4 grid grid-cols-1 md:grid-cols-2 gap-3 border-t border-slate-800/80">
+            <div class="directory-item p-3 rounded-xl bg-slate-900 border border-slate-800">
+              <h3 class="font-bold text-sm text-emerald-400">Northeast New Jersey Legal Services (NNJLS) — Paterson Office</h3>
+              <p class="text-xs text-slate-400">152 Market Street, Paterson, NJ 07505</p>
+              <p class="text-xs text-slate-300 mt-1">Free civil &amp; immigration legal representation for low-income Passaic County residents, naturalization, DACA, and family petitions.</p>
+              <p class="text-xs font-semibold text-white mt-2">Phone: <a href="tel:9735232900" class="underline text-emerald-300">(973) 523-2900</a> • <a href="https://www.northeastnjlegalservices.org" target="_blank" rel="noopener noreferrer" class="underline text-emerald-300">northeastnjlegalservices.org</a></p>
+            </div>
+            <div class="directory-item p-3 rounded-xl bg-slate-900 border border-slate-800">
+              <h3 class="font-bold text-sm text-emerald-400">Catholic Charities, Diocese of Paterson — Immigration Services</h3>
+              <p class="text-xs text-slate-400">777 Valley Road, Clifton, NJ 07013 / Paterson, NJ</p>
+              <p class="text-xs text-slate-300 mt-1">DOJ-accredited immigration legal counseling, family reunification, green cards, TPS, asylum, and citizenship assistance (Arabic &amp; Spanish support).</p>
+              <p class="text-xs font-semibold text-white mt-2">Phone: <a href="tel:9737372077" class="underline text-emerald-300">(973) 737-2077</a> • <a href="https://www.ccpaterson.org" target="_blank" rel="noopener noreferrer" class="underline text-emerald-300">ccpaterson.org</a></p>
+            </div>
+            <div class="directory-item p-3 rounded-xl bg-slate-900 border border-slate-800">
+              <h3 class="font-bold text-sm text-emerald-400">American Friends Service Committee (AFSC) — Immigrant Rights Program</h3>
+              <p class="text-xs text-slate-400">89 Market Street, 6th Floor, Newark, NJ (Serves Passaic County)</p>
+              <p class="text-xs text-slate-300 mt-1">Free deportation defense, detained representation at Elizabeth Detention Center, asylum, and Special Immigrant Juvenile Status (SIJS).</p>
+              <p class="text-xs font-semibold text-white mt-2">Phone: <a href="tel:9736431924" class="underline text-emerald-300">(973) 643-1924</a> • <a href="https://afsc.org" target="_blank" rel="noopener noreferrer" class="underline text-emerald-300">afsc.org</a></p>
+            </div>
+            <div class="directory-item p-3 rounded-xl bg-slate-900 border border-slate-800">
+              <h3 class="font-bold text-sm text-emerald-400">Lowenstein Center for the Public Interest / Volunteer Lawyers for Justice (VLJ)</h3>
+              <p class="text-xs text-slate-400">Newark / Roseland, NJ (Statewide Pro Bono Network)</p>
+              <p class="text-xs text-slate-300 mt-1">Pro bono attorney placement for complex immigration appeals, asylum seekers, and vulnerable families across Northern New Jersey.</p>
+              <p class="text-xs font-semibold text-white mt-2">Phone: <a href="tel:9736451955" class="underline text-emerald-300">(973) 645-1955</a> • <a href="https://www.vljnj.org" target="_blank" rel="noopener noreferrer" class="underline text-emerald-300">vljnj.org</a></p>
+            </div>
+            <div class="directory-item p-3 rounded-xl bg-slate-900 border border-slate-800">
+              <h3 class="font-bold text-sm text-emerald-400">CAIR New Jersey (Council on American-Islamic Relations) — Legal Department</h3>
+              <p class="text-xs text-slate-400">Serving Paterson, Clifton &amp; Passaic County Muslim/Arab Communities</p>
+              <p class="text-xs text-slate-300 mt-1">Free civil rights defense, FBI/ICE encounter representation, airport/border watch-list advocacy, and legal referrals in Arabic &amp; English.</p>
+              <p class="text-xs font-semibold text-white mt-2">Phone: <a href="tel:9086685900" class="underline text-emerald-300">(908) 668-5900</a> • <a href="https://www.cair-nj.org" target="_blank" rel="noopener noreferrer" class="underline text-emerald-300">cair-nj.org</a></p>
+            </div>
+            <div class="directory-item p-3 rounded-xl bg-slate-900 border border-slate-800">
+              <h3 class="font-bold text-sm text-emerald-400">Make the Road New Jersey — Passaic Community Center</h3>
+              <p class="text-xs text-slate-400">Passaic, NJ</p>
+              <p class="text-xs text-slate-300 mt-1">Know Your Rights workshops, emergency family preparedness packets, DACA/TPS clinics, and bilingual legal navigation.</p>
+              <p class="text-xs font-semibold text-white mt-2">Web: <a href="https://maketheroadnj.org" target="_blank" rel="noopener noreferrer" class="underline text-emerald-300">maketheroadnj.org</a></p>
+            </div>
+          </div>
+        </details>
+
+        <!-- CATEGORY 3: PASSAIC COUNTY PRIVATE IMMIGRATION LAW FIRMS -->
+        <details class="directory-category group bg-slate-950/80 border border-slate-800 rounded-xl overflow-hidden">
+          <summary class="flex items-center justify-between gap-3 p-3.5 sm:p-4 cursor-pointer bg-slate-900/60 hover:bg-slate-900 transition select-none">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2 py-0.5 rounded bg-sky-600 text-white text-[10px] font-black uppercase">Law Firms</span>
+              <h2 class="font-extrabold text-sm sm:text-base text-white">3. Passaic County Immigration Law Firms (Paterson, Clifton, Passaic, Wayne)</h2>
+            </div>
+            <svg class="chevron w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </summary>
+          <div class="p-3.5 sm:p-4 grid grid-cols-1 md:grid-cols-2 gap-3 border-t border-slate-800/80">
+            <div class="directory-item p-3 rounded-xl bg-slate-900 border border-slate-800">
+              <h3 class="font-bold text-sm text-sky-400">Passaic County Bar Association — Lawyer Referral Service</h3>
+              <p class="text-xs text-slate-400">77 Hamilton Street, Paterson, NJ 07505 (Passaic County Courthouse)</p>
+              <p class="text-xs text-slate-300 mt-1">Official county bar referral to vetted private immigration and criminal-immigration ("crimmigration") attorneys in Passaic County.</p>
+              <p class="text-xs font-semibold text-white mt-2">Phone: <a href="tel:9732789223" class="underline text-sky-300">(973) 278-9223</a> • <a href="https://www.passaicbar.org" target="_blank" rel="noopener noreferrer" class="underline text-sky-300">passaicbar.org</a></p>
+            </div>
+            <div class="directory-item p-3 rounded-xl bg-slate-900 border border-slate-800">
+              <h3 class="font-bold text-sm text-sky-400">Law Offices of Lloyd E. Bennett, Esq., P.C.</h3>
+              <p class="text-xs text-slate-400">Clifton / North Jersey</p>
+              <p class="text-xs text-slate-300 mt-1">Deportation &amp; removal defense, ICE bond hearings, waivers of inadmissibility, family-based petitions, and federal court mandamus actions.</p>
+              <p class="text-xs font-semibold text-white mt-2">Web: <a href="https://www.lloydbennettlaw.com" target="_blank" rel="noopener noreferrer" class="underline text-sky-300">lloydbennettlaw.com</a></p>
+            </div>
+            <div class="directory-item p-3 rounded-xl bg-slate-900 border border-slate-800">
+              <h3 class="font-bold text-sm text-sky-400">Alba &amp; Associates / Passaic &amp; Paterson Bilingual Immigration Practices</h3>
+              <p class="text-xs text-slate-400">Main Street, Paterson &amp; Monroe Street, Passaic, NJ</p>
+              <p class="text-xs text-slate-300 mt-1">Spanish &amp; English representation for Newark Immigration Court hearings, asylum, cancellation of removal, and adjustment of status.</p>
+              <p class="text-xs font-semibold text-slate-300 mt-2">Verify credentials via <a href="https://www.ailalawyer.com" target="_blank" rel="noopener noreferrer" class="underline text-sky-300">AILA Lawyer Directory</a></p>
+            </div>
+            <div class="directory-item p-3 rounded-xl bg-slate-900 border border-slate-800">
+              <h3 class="font-bold text-sm text-sky-400">Clifton &amp; South Paterson Arabic-Speaking Immigration Counsel</h3>
+              <p class="text-xs text-slate-400">Crooks Ave / Main Ave Corridor, Clifton &amp; Paterson, NJ</p>
+              <p class="text-xs text-slate-300 mt-1">Private practitioners serving Arab-American &amp; MENA families in Passaic County for naturalization defense, consular processing, and ICE bond hearings.</p>
+              <p class="text-xs font-semibold text-slate-300 mt-2">Search zip <code>07011</code> / <code>07503</code> on <a href="https://www.ailalawyer.com" target="_blank" rel="noopener noreferrer" class="underline text-sky-300">ailalawyer.com</a></p>
+            </div>
+          </div>
+        </details>
+
+        <!-- CATEGORY 4: LAW SCHOOL IMMIGRATION CLINICS (FREE REPRESENTATION) -->
+        <details class="directory-category group bg-slate-950/80 border border-slate-800 rounded-xl overflow-hidden">
+          <summary class="flex items-center justify-between gap-3 p-3.5 sm:p-4 cursor-pointer bg-slate-900/60 hover:bg-slate-900 transition select-none">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2 py-0.5 rounded bg-purple-600 text-white text-[10px] font-black uppercase">Law Clinics</span>
+              <h2 class="font-extrabold text-sm sm:text-base text-white">4. New Jersey Law School Immigration &amp; Detention Clinics</h2>
+            </div>
+            <svg class="chevron w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </summary>
+          <div class="p-3.5 sm:p-4 grid grid-cols-1 md:grid-cols-2 gap-3 border-t border-slate-800/80">
+            <div class="directory-item p-3 rounded-xl bg-slate-900 border border-slate-800">
+              <h3 class="font-bold text-sm text-purple-400">Rutgers Law School — Immigrant Rights Clinic (Newark)</h3>
+              <p class="text-xs text-slate-400">123 Washington Street, Newark, NJ 07102</p>
+              <p class="text-xs text-slate-300 mt-1">Free legal representation for detained noncitizens, asylum seekers, and victims of trafficking or domestic violence across Northern NJ.</p>
+              <p class="text-xs font-semibold text-white mt-2">Phone: <a href="tel:9733535576" class="underline text-purple-300">(973) 353-5576</a></p>
+            </div>
+            <div class="directory-item p-3 rounded-xl bg-slate-900 border border-slate-800">
+              <h3 class="font-bold text-sm text-purple-400">Seton Hall Law School — Immigrants' Rights / International Human Rights Clinic</h3>
+              <p class="text-xs text-slate-400">One Newark Center, Newark, NJ 07102</p>
+              <p class="text-xs text-slate-300 mt-1">Pro bono representation before Newark Immigration Court, Board of Immigration Appeals (BIA), and federal Third Circuit appeals.</p>
+              <p class="text-xs font-semibold text-white mt-2">Phone: <a href="tel:9736428700" class="underline text-purple-300">(973) 642-8700</a></p>
+            </div>
+          </div>
+        </details>
+
+        <!-- CATEGORY 5: NATIONAL & CREDENTIAL VERIFICATION DIRECTORIES -->
+        <details class="directory-category group bg-slate-950/80 border border-slate-800 rounded-xl overflow-hidden">
+          <summary class="flex items-center justify-between gap-3 p-3.5 sm:p-4 cursor-pointer bg-slate-900/60 hover:bg-slate-900 transition select-none">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2 py-0.5 rounded bg-amber-600 text-white text-[10px] font-black uppercase">Verified Databases</span>
+              <h2 class="font-extrabold text-sm sm:text-base text-white">5. Official Attorney Verification &amp; National Legal Directories</h2>
+            </div>
+            <svg class="chevron w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </summary>
+          <div class="p-3.5 sm:p-4 grid grid-cols-1 md:grid-cols-3 gap-3 border-t border-slate-800/80">
+            <div class="directory-item p-3 rounded-xl bg-slate-900 border border-slate-800">
+              <h3 class="font-bold text-sm text-amber-400">AILA Immigration Lawyer Search</h3>
+              <p class="text-xs text-slate-300 mt-1">American Immigration Lawyers Association directory filtered by Passaic County zip codes &amp; languages.</p>
+              <p class="text-xs font-semibold text-white mt-2"><a href="https://www.ailalawyer.com" target="_blank" rel="noopener noreferrer" class="underline text-amber-300">ailalawyer.com</a></p>
+            </div>
+            <div class="directory-item p-3 rounded-xl bg-slate-900 border border-slate-800">
+              <h3 class="font-bold text-sm text-amber-400">DOJ Pro Bono Legal Service Providers (NJ)</h3>
+              <p class="text-xs text-slate-300 mt-1">Official U.S. Department of Justice list of free/low-cost providers for Newark &amp; Elizabeth Immigration Courts.</p>
+              <p class="text-xs font-semibold text-white mt-2"><a href="https://www.justice.gov/eoir/list-pro-bono-legal-service-providers" target="_blank" rel="noopener noreferrer" class="underline text-amber-300">justice.gov/eoir</a></p>
+            </div>
+            <div class="directory-item p-3 rounded-xl bg-slate-900 border border-slate-800">
+              <h3 class="font-bold text-sm text-amber-400">Immigration Advocates Network (NJ)</h3>
+              <p class="text-xs text-slate-300 mt-1">Searchable nonprofit legal aid directory across Passaic, Bergen, Essex, and Hudson counties.</p>
+              <p class="text-xs font-semibold text-white mt-2"><a href="https://www.immigrationadvocates.org/nonprofit/legaldirectory" target="_blank" rel="noopener noreferrer" class="underline text-amber-300">immigrationadvocates.org</a></p>
+            </div>
+          </div>
+        </details>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 2: TRILINGUAL URGENT ADVISORY & KNOW YOUR RIGHTS CARD          -->
+    <!-- ===================================================================== -->
+    <section aria-labelledby="kyr-heading" class="bg-slate-900 border border-red-800/60 rounded-2xl p-4 sm:p-6 shadow-xl">
+      <div class="mb-4">
+        <span class="inline-block bg-red-600 text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded mb-1">
+          Urgent Community Advisory • Aviso Urgente • تنبيه عاجل
+        </span>
+        <h2 id="kyr-heading" class="text-lg sm:text-xl font-black text-white">
+          What To Do If ICE Stops You — Carry Your Papers At All Times
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- English -->
+        <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-2.5">
+          <h3 class="font-black text-xs uppercase tracking-wider text-red-400">English • Carry Proof Always</h3>
+          <p class="text-xs text-slate-200 leading-relaxed">
+            <strong>Carry proof of your legal status or citizenship at all times.</strong> As a naturalized citizen, I am endangered of this myself. <strong>It does not matter if you are a first-generation American-born citizen or not</strong>—anyone can be swept up. Being detained by ICE carries consequences far worse than deportation: prolonged detention for extensive periods of time and grueling legal battles just to prove your status.
+          </p>
+          <ul class="text-xs text-slate-300 space-y-1 border-t border-slate-800 pt-2">
+            <li>• <strong>Stay Calm:</strong> Keep hands visible. Never run or resist.</li>
+            <li>• <strong>Remain Silent:</strong> Say <em>"I exercise my right to remain silent and want a lawyer."</em></li>
+            <li>• <strong>Keep Door Closed:</strong> Require a <strong>judicial warrant signed by a judge</strong> slipped under the door.</li>
+            <li>• <strong>Sign Nothing:</strong> Do not sign documents without a lawyer.</li>
+          </ul>
+        </div>
+
+        <!-- Spanish -->
+        <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-2.5">
+          <h3 class="font-black text-xs uppercase tracking-wider text-red-400">Español • Lleve Sus Documentos</h3>
+          <p class="text-xs text-slate-200 leading-relaxed">
+            <strong>Porte prueba de su estatus legal o ciudadanía en todo momento.</strong> Como ciudadano naturalizado, yo mismo corro este peligro. <strong>No importa si es ciudadano nacido en EE. UU. de primera generación o no.</strong> Ser detenido por ICE tiene consecuencias mucho peores que la deportación: detención prolongada por largos períodos y procesos legales agotadores para demostrar su estatus.
+          </p>
+          <ul class="text-xs text-slate-300 space-y-1 border-t border-slate-800 pt-2">
+            <li>• <strong>Mantenga la Calma:</strong> Manos visibles. Nunca resista.</li>
+            <li>• <strong>Guarde Silencio:</strong> Diga <em>"Ejerzo mi derecho a guardar silencio y quiero un abogado."</em></li>
+            <li>• <strong>No Abra la Puerta:</strong> Exija una <strong>orden judicial firmada por un juez</strong> por debajo.</li>
+            <li>• <strong>No Firme Nada:</strong> Nunca firme sin un abogado.</li>
+          </ul>
+        </div>
+
+        <!-- Arabic -->
+        <div class="arabic-text bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-2.5 text-right">
+          <h3 class="font-extrabold text-sm text-red-400">العربية • احمل أوراقك دائماً</h3>
+          <p class="text-xs text-slate-200 leading-relaxed">
+            <strong>احرص على حمل إثبات وضعك القانوني أو جنسيتك في جميع الأوقات.</strong> بصفتي مواطناً متجنساً، فأنا نفسي معرض لهذا الخطر. <strong>لا يهم إن كنت مواطناً مولوداً في أمريكا من الجيل الأول أم لا.</strong> الاحتجاز من قِبل (ICE) له عواقب أسوأ بكثير من الترحيل: احتجاز لفترات طويلة وممتدة وإجراءات قانونية مُرهِقة لإثبات هويتك.
+          </p>
+          <ul class="text-xs text-slate-300 space-y-1 border-t border-slate-800 pt-2">
+            <li>• <strong>ابقَ هادئاً:</strong> أبقِ يديك ظاهرتين ولا تقاوم أبداً.</li>
+            <li>• <strong>التزم الصمت:</strong> قل <em>"أمارس حقي في التزام الصمت وأريد محامياً."</em></li>
+            <li>• <strong>لا تفتح الباب:</strong> اطلب تمرير <strong>أمر قضائي موقع من قاضٍ</strong> من تحت الباب.</li>
+            <li>• <strong>لا توقّع على شيء:</strong> لا توقّع دون محامٍ.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 3: LIVE ARTICLES, UPDATES & ANNOUNCEMENTS FEED (NO GIT PUSH)  -->
+    <!-- ===================================================================== -->
+    <section id="articles-section" aria-labelledby="articles-heading" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4 mb-4">
+        <div>
+          <span class="inline-block bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-1">
+            Live Community Dispatches • Cloud Synced
+          </span>
+          <h2 id="articles-heading" class="text-lg sm:text-xl font-black text-white">
+            Articles, Alerts &amp; Legal Updates
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">
+            Public readers see all updates live. Only you (Admin) can publish or delete posts without touching Git.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="admin-logout-btn"
+            class="hidden px-3 py-2 rounded-xl bg-red-950/60 hover:bg-red-900/60 border border-red-800/60 text-red-300 font-bold text-xs transition cursor-pointer">
+            Lock Admin
+          </button>
+          <button type="button" id="open-composer-inline-btn"
+            class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-400 font-bold text-xs transition cursor-pointer">
+            <span id="inline-admin-btn-label">🔑 Admin Unlock</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin Unlock Gate (Visible when locked & triggered) -->
+      <div id="admin-gate-panel" class="hidden mb-5 bg-slate-950 border border-slate-700 rounded-xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 id="admin-gate-title" class="text-sm font-black text-white">Admin Access — Owner Only</h3>
+          <button type="button" id="close-gate-btn" class="text-xs text-slate-400 hover:text-white cursor-pointer">✕ Close</button>
+        </div>
+        <p id="admin-gate-desc" class="text-xs text-slate-400">
+          Enter your private Admin Passcode to unlock publishing and deletion controls on this device.
+        </p>
+        <form id="admin-gate-form" class="flex flex-col sm:flex-row gap-2">
+          <input type="password" id="admin-passcode-input" required minlength="4" placeholder="Enter your Admin Passcode..."
+            class="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+          <button type="submit" id="admin-gate-submit-btn"
+            class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs shadow transition cursor-pointer">
+            Unlock Admin
+          </button>
+        </form>
+        <p id="admin-gate-error" class="text-[11px] text-red-400 font-semibold hidden"></p>
+      </div>
+
+      <!-- Collapsible Post Composer Panel (Only shown when Admin is unlocked) -->
+      <div id="post-composer-panel" class="hidden mb-5 bg-slate-950 border border-amber-500/40 rounded-xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-black text-amber-400">Publish New Article or Community Alert</h3>
+          <button type="button" id="close-composer-btn" class="text-xs text-slate-400 hover:text-white cursor-pointer">✕ Close</button>
+        </div>
+
+        <form id="new-post-form" class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="sm:col-span-2">
+              <label for="post-title" class="block text-[11px] font-bold text-slate-300 mb-1">Headline / Title *</label>
+              <input type="text" id="post-title" required placeholder="e.g., Free Know Your Rights Clinic in Paterson This Saturday"
+                class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+            </div>
+            <div>
+              <label for="post-category" class="block text-[11px] font-bold text-slate-300 mb-1">Category</label>
+              <select id="post-category"
+                class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-amber-400">
+                <option value="Urgent Alert">🚨 Urgent Alert</option>
+                <option value="Article / Essay">📰 Article / Essay</option>
+                <option value="Legal Clinic / Event">⚖️ Legal Clinic / Event</option>
+                <option value="Resource Link">🔗 Resource Link</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="post-body" class="block text-[11px] font-bold text-slate-300 mb-1">Article Body / Details (Supports English, Español, العربية) *</label>
+            <textarea id="post-body" rows="4" required placeholder="Write your update, legal takeaway, event location, or community reflection..."
+              class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+            <div>
+              <label for="post-link" class="block text-[11px] font-bold text-slate-300 mb-1">Optional External Link (URL)</label>
+              <input type="url" id="post-link" placeholder="https://..."
+                class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+            </div>
+            <div class="flex items-center justify-end gap-2">
+              <span id="post-status-msg" class="text-[11px] text-emerald-400 font-semibold"></span>
+              <button type="submit"
+                class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs shadow transition cursor-pointer">
+                Publish Live Now
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Feed Container -->
+      <div id="posts-feed" class="space-y-3"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 4: EDUCATION & SOCIAL PROFILE (NO FULL RESUME)                -->
+    <!-- ===================================================================== -->
+    <section aria-labelledby="education-heading" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block bg-slate-800 text-slate-300 text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded mb-1.5">
+            Academic Background
+          </span>
+          <h2 id="education-heading" class="text-lg font-black text-white">Education</h2>
+          <div class="mt-2.5 space-y-2 text-xs sm:text-sm text-slate-300">
+            <div>
+              <p class="font-bold text-white flex items-center gap-2">
+                <span>B.A. in Chemistry — Rutgers University</span>
+                <span class="px-2 py-0.5 rounded-full bg-red-600/20 text-red-400 border border-red-500/30 text-[10px] font-extrabold uppercase">Current</span>
+              </p>
+            </div>
+            <div>
+              <p class="font-bold text-slate-200">Associate in Applied Science (A.A.S.) — Thomas Edison State University (TESU)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secondary Instagram Card Link -->
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+           class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-pink-500/60 transition group shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 via-pink-600 to-purple-600 flex items-center justify-center text-white shadow">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-xs font-extrabold text-white group-hover:text-pink-400 transition">Follow on Instagram</p>
+            <p class="text-[11px] text-slate-400">Updates, community alerts &amp; fliers</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-5xl mx-auto px-4 pb-8 pt-2 text-center text-[11px] text-slate-500">
+    Informational community resource for Passaic County, NJ. Not formal legal representation—contact an attorney or accredited legal aid provider above for case-specific advice.
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      getDoc,
+      setDoc,
+      addDoc,
+      deleteDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. DIRECTORY SEARCH & COLLAPSIBLE CONTROLS
+    // =========================================================================
+    const searchInput = document.getElementById('directory-search');
+    const expandBtn = document.getElementById('expand-all-btn');
+    const collapseBtn = document.getElementById('collapse-all-btn');
+    const categories = document.querySelectorAll('.directory-category');
+
+    if (expandBtn) {
+      expandBtn.addEventListener('click', () => {
+        categories.forEach(cat => { cat.open = true; });
+      });
+    }
+
+    if (collapseBtn) {
+      collapseBtn.addEventListener('click', () => {
+        categories.forEach(cat => { cat.open = false; });
+      });
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        const query = e.target.value.trim().toLowerCase();
+        categories.forEach(cat => {
+          const items = cat.querySelectorAll('.directory-item');
+          let matchCount = 0;
+          items.forEach(item => {
+            const text = item.textContent.toLowerCase();
+            const isMatch = !query || text.includes(query);
+            item.style.display = isMatch ? '' : 'none';
+            if (isMatch) matchCount++;
+          });
+          if (query) {
+            cat.style.display = matchCount > 0 ? '' : 'none';
+            if (matchCount > 0) cat.open = true;
+          } else {
+            cat.style.display = '';
+          }
+        });
+      });
+    }
+
+    // =========================================================================
+    // 2. ADMIN-ONLY CLOUD POSTING SYSTEM (PUBLIC READ, OWNER-ONLY WRITE)
+    // =========================================================================
+    const toggleComposerBtn = document.getElementById('toggle-composer-btn');
+    const openComposerInlineBtn = document.getElementById('open-composer-inline-btn');
+    const closeComposerBtn = document.getElementById('close-composer-btn');
+    const adminLogoutBtn = document.getElementById('admin-logout-btn');
+    const adminModeBadge = document.getElementById('admin-mode-badge');
+    const topAdminBtnLabel = document.getElementById('top-admin-btn-label');
+    const inlineAdminBtnLabel = document.getElementById('inline-admin-btn-label');
+
+    const adminGatePanel = document.getElementById('admin-gate-panel');
+    const adminGateTitle = document.getElementById('admin-gate-title');
+    const adminGateDesc = document.getElementById('admin-gate-desc');
+    const adminGateForm = document.getElementById('admin-gate-form');
+    const adminPasscodeInput = document.getElementById('admin-passcode-input');
+    const adminGateSubmitBtn = document.getElementById('admin-gate-submit-btn');
+    const adminGateError = document.getElementById('admin-gate-error');
+
+    const composerPanel = document.getElementById('post-composer-panel');
+    const newPostForm = document.getElementById('new-post-form');
+    const postsFeed = document.getElementById('posts-feed');
+    const statusMsg = document.getElementById('post-status-msg');
+
+    const starterPosts = [
+      {
+        id: 'starter-1',
+        title: 'Why Carrying Documentation Matters Even for Naturalized & First-Gen Citizens',
+        category: 'Article / Essay',
+        date: 'Pinned • Community Note',
+        createdAt: 2,
+        body: 'Many people assume citizenship alone prevents an unlawful stop or prolonged detention. In reality, proving status from inside a detention facility can take weeks or months without immediate access to your records. Keep certified copies or passport cards accessible and share your emergency contact plan with family.',
+        link: '',
+        isStarter: true
+      },
+      {
+        id: 'starter-2',
+        title: 'Passaic County Legal Aid & Pro Bono Intake Reminder',
+        category: 'Legal Clinic / Event',
+        date: 'Pinned • Resource Update',
+        createdAt: 1,
+        body: 'If you or a neighbor in Paterson, Clifton, or Passaic need free screening for removal defense, DACA, or naturalization, call Northeast New Jersey Legal Services at (973) 523-2900 or Catholic Charities at (973) 737-2077 before signing any paperwork.',
+        link: 'https://www.northeastnjlegalservices.org',
+        isStarter: true
+      }
+    ];
+
+    let livePosts = [...starterPosts];
+    let isAdminUnlocked = false;
+    let adminConfigExists = false;
+    let storedPasscodeHash = null;
+    let db = null;
+    let currentUser = null;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'versawear-hub';
+
+    // SHA-256 helper so your passcode is never stored in plain text
+    async function hashPasscode(text) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(text.trim());
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(hashBuffer))
+        .map(b => b.toString(16).padStart(2, '0'))
+        .join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function getBadgeStyle(category) {
+      if (category.includes('Urgent')) return 'bg-red-600/20 text-red-400 border-red-500/40';
+      if (category.includes('Clinic')) return 'bg-emerald-600/20 text-emerald-400 border-emerald-500/40';
+      if (category.includes('Resource')) return 'bg-sky-600/20 text-sky-400 border-sky-500/40';
+      return 'bg-amber-500/20 text-amber-300 border-amber-500/40';
+    }
+
+    function updateAdminUI() {
+      if (isAdminUnlocked) {
+        if (adminModeBadge) {
+          adminModeBadge.textContent = '🔓 Admin Unlocked';
+          adminModeBadge.className = 'hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-950/80 border border-emerald-600/50 text-[11px] font-bold text-emerald-300';
+        }
+        if (topAdminBtnLabel) topAdminBtnLabel.textContent = '+ New Post';
+        if (inlineAdminBtnLabel) inlineAdminBtnLabel.textContent = '✍️ Write Post';
+        if (adminLogoutBtn) adminLogoutBtn.classList.remove('hidden');
+        if (adminGatePanel) adminGatePanel.classList.add('hidden');
+      } else {
+        if (adminModeBadge) {
+          adminModeBadge.textContent = '🔒 Reader Mode';
+          adminModeBadge.className = 'hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-[11px] font-bold text-slate-400';
+        }
+        if (topAdminBtnLabel) topAdminBtnLabel.textContent = '🔑 Admin Post';
+        if (inlineAdminBtnLabel) inlineAdminBtnLabel.textContent = '🔑 Admin Unlock';
+        if (adminLogoutBtn) adminLogoutBtn.classList.add('hidden');
+        if (composerPanel) composerPanel.classList.add('hidden');
+      }
+      renderPosts();
+    }
+
+    function handleAdminActionClick() {
+      if (isAdminUnlocked) {
+        if (composerPanel) {
+          composerPanel.classList.remove('hidden');
+          composerPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          const titleInput = document.getElementById('post-title');
+          if (titleInput) titleInput.focus();
+        }
+      } else {
+        if (adminGatePanel) {
+          if (!adminConfigExists) {
+            adminGateTitle.textContent = 'First-Time Owner Setup — Create Your Admin Passcode';
+            adminGateDesc.textContent = 'Set a private passcode now. Only someone with this passcode will be able to publish or delete articles on this site.';
+            adminGateSubmitBtn.textContent = 'Set Passcode & Unlock';
+          } else {
+            adminGateTitle.textContent = 'Admin Verification — Owner Only';
+            adminGateDesc.textContent = 'Visitors can read all updates freely. Enter your Admin Passcode to publish or delete posts.';
+            adminGateSubmitBtn.textContent = 'Unlock Admin';
+          }
+          adminGateError.classList.add('hidden');
+          adminGatePanel.classList.remove('hidden');
+          adminGatePanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          adminPasscodeInput.focus();
+        }
+      }
+    }
+
+    if (toggleComposerBtn) toggleComposerBtn.addEventListener('click', handleAdminActionClick);
+    if (openComposerInlineBtn) openComposerInlineBtn.addEventListener('click', handleAdminActionClick);
+
+    if (document.getElementById('close-gate-btn')) {
+      document.getElementById('close-gate-btn').addEventListener('click', () => {
+        adminGatePanel.classList.add('hidden');
+      });
+    }
+
+    if (closeComposerBtn) {
+      closeComposerBtn.addEventListener('click', () => {
+        composerPanel.classList.add('hidden');
+      });
+    }
+
+    if (adminLogoutBtn) {
+      adminLogoutBtn.addEventListener('click', () => {
+        isAdminUnlocked = false;
+        sessionStorage.removeItem('vw_admin_unlocked');
+        updateAdminUI();
+      });
+    }
+
+    if (adminGateForm) {
+      adminGateForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const rawCode = adminPasscodeInput.value;
+        if (!rawCode || rawCode.trim().length < 4) return;
+
+        adminGateError.classList.add('hidden');
+        const enteredHash = await hashPasscode(rawCode);
+
+        try {
+          if (!adminConfigExists) {
+            // Save initial owner passcode hash to Firestore public config
+            if (db && currentUser) {
+              const configRef = doc(db, 'artifacts', appId, 'public', 'data', 'hub_config', 'admin_auth');
+              await setDoc(configRef, {
+                passcodeHash: enteredHash,
+                ownerUid: currentUser.uid,
+                updatedAt: Date.now()
+              });
+            }
+            storedPasscodeHash = enteredHash;
+            adminConfigExists = true;
+            isAdminUnlocked = true;
+            sessionStorage.setItem('vw_admin_unlocked', 'true');
+            adminPasscodeInput.value = '';
+            updateAdminUI();
+            handleAdminActionClick();
+          } else {
+            if (enteredHash === storedPasscodeHash) {
+              isAdminUnlocked = true;
+              sessionStorage.setItem('vw_admin_unlocked', 'true');
+              adminPasscodeInput.value = '';
+              updateAdminUI();
+              handleAdminActionClick();
+            } else {
+              adminGateError.textContent = 'Incorrect Admin Passcode. Public visitors remain in read-only mode.';
+              adminGateError.classList.remove('hidden');
+            }
+          }
+        } catch (err) {
+          adminGateError.textContent = 'Verification error. Please try again.';
+          adminGateError.classList.remove('hidden');
+        }
+      });
+    }
+
+    function renderPosts() {
+      if (!postsFeed) return;
+      if (livePosts.length === 0) {
+        postsFeed.innerHTML = '<p class="text-xs text-slate-400 italic py-4 text-center">No articles published yet.</p>';
+        return;
+      }
+
+      postsFeed.innerHTML = livePosts.map(post => `
+        <article class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-2 transition hover:border-slate-700">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-full border text-[10px] font-extrabold uppercase ${getBadgeStyle(post.category)}">
+                ${escapeHtml(post.category)}
+              </span>
+              <span class="text-[11px] text-slate-400">${escapeHtml(post.date)}</span>
+            </div>
+            ${(isAdminUnlocked && !post.isStarter) ? `
+              <button type="button" data-delete-id="${escapeHtml(post.id)}"
+                class="delete-post-btn text-[11px] font-semibold text-red-400 hover:text-red-300 transition cursor-pointer">
+                Delete Post
+              </button>
+            ` : ''}
+          </div>
+          <h3 class="text-sm sm:text-base font-extrabold text-white leading-snug">${escapeHtml(post.title)}</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed whitespace-pre-line">${escapeHtml(post.body)}</p>
+          ${post.link ? `
+            <div class="pt-1">
+              <a href="${escapeHtml(post.link)}" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1 text-xs font-bold text-amber-400 hover:text-amber-300 underline">
+                <span>Open Linked Resource ↗</span>
+              </a>
+            </div>
+          ` : ''}
+        </article>
+      `).join('');
+
+      if (isAdminUnlocked) {
+        postsFeed.querySelectorAll('.delete-post-btn').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const idToRemove = btn.getAttribute('data-delete-id');
+            if (!idToRemove) return;
+            if (db && currentUser) {
+              try {
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'community_posts', idToRemove));
+              } catch (err) {
+                console.error('Delete failed:', err);
+              }
+            } else {
+              livePosts = livePosts.filter(p => p.id !== idToRemove);
+              renderPosts();
+            }
+          });
+        });
+      }
+    }
+
+    if (newPostForm) {
+      newPostForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!isAdminUnlocked) return;
+
+        const title = document.getElementById('post-title').value.trim();
+        const category = document.getElementById('post-category').value;
+        const body = document.getElementById('post-body').value.trim();
+        const link = document.getElementById('post-link').value.trim();
+
+        if (!title || !body) return;
+
+        const now = new Date();
+        const formattedDate = now.toLocaleDateString('en-US', {
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric'
+        });
+
+        const newEntry = {
+          title,
+          category,
+          date: formattedDate,
+          createdAt: Date.now(),
+          body,
+          link
+        };
+
+        try {
+          if (db && currentUser) {
+            const postsCol = collection(db, 'artifacts', appId, 'public', 'data', 'community_posts');
+            await addDoc(postsCol, newEntry);
+          } else {
+            livePosts.unshift({ id: 'local-' + Date.now(), ...newEntry });
+            renderPosts();
+          }
+
+          newPostForm.reset();
+          if (statusMsg) {
+            statusMsg.textContent = 'Published Live!';
+            setTimeout(() => {
+              statusMsg.textContent = '';
+              composerPanel.classList.add('hidden');
+            }, 900);
+          }
+        } catch (err) {
+          if (statusMsg) statusMsg.textContent = 'Error saving post.';
+        }
+      });
+    }
+
+    // Initialize Cloud Sync so all visitors see your updates in real time
+    async function initCloudSync() {
+      renderPosts();
+      if (typeof __firebase_config === 'undefined') return;
+
+      try {
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+        currentUser = auth.currentUser;
+        if (!currentUser) return;
+
+        // 1. Check whether owner passcode has already been set
+        const configRef = doc(db, 'artifacts', appId, 'public', 'data', 'hub_config', 'admin_auth');
+        const configSnap = await getDoc(configRef);
+        if (configSnap.exists() && configSnap.data().passcodeHash) {
+          adminConfigExists = true;
+          storedPasscodeHash = configSnap.data().passcodeHash;
+        }
+
+        // 2. Listen to public community posts in real time
+        const postsCol = collection(db, 'artifacts', appId, 'public', 'data', 'community_posts');
+        onSnapshot(
+          postsCol,
+          (snapshot) => {
+            const cloudItems = [];
+            snapshot.forEach((docSnap) => {
+              cloudItems.push({ id: docSnap.id, ...docSnap.data() });
+            });
+            // Sort newest first in JS memory
+            cloudItems.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            livePosts = [...cloudItems, ...starterPosts];
+            renderPosts();
+          },
+          (error) => {
+            console.error('Error syncing community posts:', error);
+          }
+        );
+      } catch (err) {
+        console.error('Cloud initialization error:', err);
+      }
+    }
+
+    initCloudSync();
+  </script>
+</body>
+</html>
