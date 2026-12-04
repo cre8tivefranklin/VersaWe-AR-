@@ -3,11 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Versawear • Passaic County Legal Aid Index & Community Hub</title>
+  <title>Versawear • Passaic County Legal Aid Index, Card Generator &amp; Community Hub</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- QR Code & Direct PDF Export Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Inter', sans-serif;
@@ -26,26 +29,54 @@
     details[open] > summary .chevron {
       transform: rotate(180deg);
     }
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #printable-card-area, #printable-card-area * {
+        visibility: visible !important;
+      }
+      #printable-card-area {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0.25in !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+    }
   </style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-amber-400 selection:text-slate-950">
 
   <!-- Top Sticky Navigation Bar -->
-  <header class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur border-b border-slate-800">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+  <header class="sticky top-0 z-40 bg-slate-950/95 backdrop-blur border-b border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-2.5">
         <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-red-600 to-amber-500 flex items-center justify-center font-black text-slate-950 text-sm shadow">
           VW
         </div>
         <div>
           <span class="font-black tracking-tight text-white text-base block leading-none">versawear.org</span>
-          <span class="text-[11px] text-slate-400 font-medium">Passaic County Legal Directory &amp; Community Hub</span>
+          <span id="nav-subtitle" class="text-[11px] text-slate-400 font-medium">Passaic County Legal Directory &amp; Community Hub</span>
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
+      <!-- Language Switcher + Admin + Instagram -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Language Conversion Bar -->
+        <div class="inline-flex rounded-xl bg-slate-900 border border-slate-700 p-0.5 text-[11px] font-extrabold" role="group" aria-label="Language Switcher">
+          <button type="button" data-lang="all" class="lang-btn px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 transition cursor-pointer">All (3)</button>
+          <button type="button" data-lang="en" class="lang-btn px-2.5 py-1 rounded-lg text-slate-300 hover:text-white transition cursor-pointer">EN</button>
+          <button type="button" data-lang="es" class="lang-btn px-2.5 py-1 rounded-lg text-slate-300 hover:text-white transition cursor-pointer">ES</button>
+          <button type="button" data-lang="ar" class="lang-btn px-2.5 py-1 rounded-lg text-slate-300 hover:text-white transition cursor-pointer">عربي</button>
+        </div>
+
         <!-- Admin Status Badge & Composer Toggle -->
-        <span id="admin-mode-badge" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-[11px] font-bold text-slate-400">
+        <span id="admin-mode-badge" class="hidden md:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-[11px] font-bold text-slate-400">
           🔒 Reader Mode
         </span>
         <button type="button" id="toggle-composer-btn"
@@ -54,13 +85,13 @@
         </button>
 
         <!-- Instagram Link Button -->
-        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+        <a href="https://www.instagram.com/f_samiayah/" target="_blank" rel="noopener noreferrer"
            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gradient-to-r from-fuchsia-600 via-pink-600 to-amber-500 hover:opacity-95 text-white font-bold text-xs shadow-lg transition">
           <!-- Instagram SVG Icon -->
           <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
           </svg>
-          <span>Instagram</span>
+          <span>@f_samiayah</span>
         </a>
       </div>
     </div>
@@ -142,7 +173,7 @@
           </div>
         </details>
 
-        <!-- CATEGORY 2: FREE & PRO BONO LEGAL AID ORGANIZATIONS (PASSAIC COUNTY & NJ) -->
+        <!-- CATEGORY 2: FREE & PRO BONO LEGAL AID ORGANIZATIONS -->
         <details class="directory-category group bg-slate-950/80 border border-slate-800 rounded-xl overflow-hidden">
           <summary class="flex items-center justify-between gap-3 p-3.5 sm:p-4 cursor-pointer bg-slate-900/60 hover:bg-slate-900 transition select-none">
             <div class="flex items-center gap-2.5">
@@ -232,7 +263,7 @@
           </div>
         </details>
 
-        <!-- CATEGORY 4: LAW SCHOOL IMMIGRATION CLINICS (FREE REPRESENTATION) -->
+        <!-- CATEGORY 4: LAW SCHOOL IMMIGRATION CLINICS -->
         <details class="directory-category group bg-slate-950/80 border border-slate-800 rounded-xl overflow-hidden">
           <summary class="flex items-center justify-between gap-3 p-3.5 sm:p-4 cursor-pointer bg-slate-900/60 hover:bg-slate-900 transition select-none">
             <div class="flex items-center gap-2.5">
@@ -293,21 +324,31 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SECTION 2: TRILINGUAL URGENT ADVISORY & KNOW YOUR RIGHTS CARD          -->
+    <!-- SECTION 2: TRILINGUAL URGENT ADVISORY & KNOW YOUR RIGHTS (CONVERTIBLE) -->
     <!-- ===================================================================== -->
     <section aria-labelledby="kyr-heading" class="bg-slate-900 border border-red-800/60 rounded-2xl p-4 sm:p-6 shadow-xl">
-      <div class="mb-4">
-        <span class="inline-block bg-red-600 text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded mb-1">
-          Urgent Community Advisory • Aviso Urgente • تنبيه عاجل
-        </span>
-        <h2 id="kyr-heading" class="text-lg sm:text-xl font-black text-white">
-          What To Do If ICE Stops You — Carry Your Papers At All Times
-        </h2>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+        <div>
+          <span class="inline-block bg-red-600 text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded mb-1">
+            Urgent Community Advisory • Aviso Urgente • تنبيه عاجل
+          </span>
+          <h2 id="kyr-heading" class="text-lg sm:text-xl font-black text-white">
+            What To Do If ICE Stops You — Carry Your Papers At All Times
+          </h2>
+        </div>
+
+        <!-- Quick Language Conversion Buttons -->
+        <div class="flex items-center gap-1.5 text-[11px] font-bold">
+          <button type="button" data-lang="all" class="lang-btn px-2.5 py-1.5 rounded-lg bg-amber-500 text-slate-950 transition cursor-pointer">All 3</button>
+          <button type="button" data-lang="en" class="lang-btn px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-200 hover:bg-slate-700 transition cursor-pointer">English</button>
+          <button type="button" data-lang="es" class="lang-btn px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-200 hover:bg-slate-700 transition cursor-pointer">Español</button>
+          <button type="button" data-lang="ar" class="lang-btn px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-200 hover:bg-slate-700 transition cursor-pointer">العربية</button>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div id="kyr-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <!-- English -->
-        <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-2.5">
+        <div data-lang-block="en" class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-2.5">
           <h3 class="font-black text-xs uppercase tracking-wider text-red-400">English • Carry Proof Always</h3>
           <p class="text-xs text-slate-200 leading-relaxed">
             <strong>Carry proof of your legal status or citizenship at all times.</strong> As a naturalized citizen, I am endangered of this myself. <strong>It does not matter if you are a first-generation American-born citizen or not</strong>—anyone can be swept up. Being detained by ICE carries consequences far worse than deportation: prolonged detention for extensive periods of time and grueling legal battles just to prove your status.
@@ -321,7 +362,7 @@
         </div>
 
         <!-- Spanish -->
-        <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-2.5">
+        <div data-lang-block="es" class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-2.5">
           <h3 class="font-black text-xs uppercase tracking-wider text-red-400">Español • Lleve Sus Documentos</h3>
           <p class="text-xs text-slate-200 leading-relaxed">
             <strong>Porte prueba de su estatus legal o ciudadanía en todo momento.</strong> Como ciudadano naturalizado, yo mismo corro este peligro. <strong>No importa si es ciudadano nacido en EE. UU. de primera generación o no.</strong> Ser detenido por ICE tiene consecuencias mucho peores que la deportación: detención prolongada por largos períodos y procesos legales agotadores para demostrar su estatus.
@@ -335,7 +376,7 @@
         </div>
 
         <!-- Arabic -->
-        <div class="arabic-text bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-2.5 text-right">
+        <div data-lang-block="ar" class="arabic-text bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-2.5 text-right">
           <h3 class="font-extrabold text-sm text-red-400">العربية • احمل أوراقك دائماً</h3>
           <p class="text-xs text-slate-200 leading-relaxed">
             <strong>احرص على حمل إثبات وضعك القانوني أو جنسيتك في جميع الأوقات.</strong> بصفتي مواطناً متجنساً، فأنا نفسي معرض لهذا الخطر. <strong>لا يهم إن كنت مواطناً مولوداً في أمريكا من الجيل الأول أم لا.</strong> الاحتجاز من قِبل (ICE) له عواقب أسوأ بكثير من الترحيل: احتجاز لفترات طويلة وممتدة وإجراءات قانونية مُرهِقة لإثبات هويتك.
@@ -351,19 +392,114 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SECTION 3: LIVE ARTICLES, UPDATES & ANNOUNCEMENTS FEED (NO GIT PUSH)  -->
+    <!-- SECTION 3: INTERACTIVE KNOW YOUR RIGHTS CARD & FLIER GENERATOR         -->
+    <!-- ===================================================================== -->
+    <section aria-labelledby="card-gen-heading" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4 mb-5">
+        <div>
+          <span class="inline-block bg-amber-500/15 text-amber-400 border border-amber-500/30 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-1">
+            Printable Wallet Card &amp; Community Flier Generator
+          </span>
+          <h2 id="card-gen-heading" class="text-lg sm:text-xl font-black text-white">
+            Generate &amp; Print Your Know Your Rights Card (with QR Code)
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">
+            Customize your emergency contact or attorney phone number, choose a language or format, and print or download as PDF.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button type="button" id="download-card-pdf-btn"
+            class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs shadow transition cursor-pointer">
+            ⬇ Download PDF
+          </button>
+          <button type="button" id="print-card-btn"
+            class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs shadow transition cursor-pointer">
+            🖨 Print Card
+          </button>
+        </div>
+      </div>
+
+      <!-- Generator Controls -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5 bg-slate-950/70 border border-slate-800 rounded-xl p-3.5">
+        <div>
+          <label for="card-lang-select" class="block text-[11px] font-bold text-slate-300 mb-1">Card Language</label>
+          <select id="card-lang-select"
+            class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-amber-400">
+            <option value="trilingual">Trilingual Flier (EN + ES + عربي)</option>
+            <option value="en">English Wallet Card</option>
+            <option value="es">Tarjeta en Español</option>
+            <option value="ar">بطاقة باللغة العربية</option>
+          </select>
+        </div>
+        <div>
+          <label for="card-emergency-contact" class="block text-[11px] font-bold text-slate-300 mb-1">Emergency Family / Attorney Contact</label>
+          <input type="text" id="card-emergency-contact" placeholder="e.g., Family: (973) 555-0199 • NNJLS: (973) 523-2900"
+            class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+        </div>
+        <div>
+          <label for="card-holder-name" class="block text-[11px] font-bold text-slate-300 mb-1">Optional Name / A-Number Note</label>
+          <input type="text" id="card-holder-name" placeholder="Leave blank for general community handout"
+            class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+        </div>
+      </div>
+
+      <!-- Live Printable Preview Sheet -->
+      <div id="printable-card-area" class="bg-white text-slate-900 rounded-xl p-4 sm:p-5 border-t-8 border-red-700 shadow-inner space-y-3">
+        <!-- Card Header -->
+        <div class="bg-slate-900 text-white rounded-lg p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="inline-block bg-red-600 text-white text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded mb-1">
+              Constitutional Rights • Derechos Constitucionales • الحقوق الدستورية
+            </span>
+            <h3 id="preview-card-title" class="text-base sm:text-lg font-black uppercase tracking-tight">
+              WHAT TO DO IF ICE STOPS YOU • CARRY YOUR PAPERS
+            </h3>
+          </div>
+          <div class="text-left sm:text-right shrink-0">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400 block">Passaic County Legal Hub</span>
+            <span class="text-sm font-black text-white">versawear.org</span>
+          </div>
+        </div>
+
+        <!-- Dynamic Card Body -->
+        <div id="preview-card-body" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- Emergency Contact & QR Footer -->
+        <div class="bg-slate-100 border border-slate-300 rounded-lg p-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <p id="preview-holder-line" class="hidden text-xs font-extrabold text-slate-900"></p>
+            <p class="text-xs font-bold text-red-800">
+              Emergency Legal Aid / Contacto de Emergencia:
+              <span id="preview-emergency-text" class="text-slate-900 font-extrabold">LSNJ 1-888-576-5529 • NNJLS Paterson (973) 523-2900</span>
+            </p>
+            <p class="text-[11px] text-slate-600">
+              Show this card to officers &amp; remain silent. Scan QR for attorneys, pro bono aid &amp; updates at <strong>versawear.org</strong>.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 bg-white p-1.5 rounded-lg border border-slate-300 shrink-0">
+            <div id="card-qrcode" class="w-[68px] h-[68px] flex items-center justify-center"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 4: LIVE ARTICLES, UPDATES & ANNOUNCEMENTS FEED                -->
     <!-- ===================================================================== -->
     <section id="articles-section" aria-labelledby="articles-heading" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4 mb-4">
         <div>
           <span class="inline-block bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-1">
-            Live Community Dispatches • Cloud Synced
+            Community Dispatches &amp; Alerts
           </span>
           <h2 id="articles-heading" class="text-lg sm:text-xl font-black text-white">
             Articles, Alerts &amp; Legal Updates
           </h2>
           <p class="text-xs text-slate-400 mt-0.5">
-            Public readers see all updates live. Only you (Admin) can publish or delete posts without touching Git.
+            Public readers see all updates. Only you (Admin) can publish posts, delete posts, or update your Instagram handle.
           </p>
         </div>
 
@@ -386,7 +522,7 @@
           <button type="button" id="close-gate-btn" class="text-xs text-slate-400 hover:text-white cursor-pointer">✕ Close</button>
         </div>
         <p id="admin-gate-desc" class="text-xs text-slate-400">
-          Enter your private Admin Passcode to unlock publishing and deletion controls on this device.
+          Enter your private Admin Passcode to unlock publishing and deletion controls.
         </p>
         <form id="admin-gate-form" class="flex flex-col sm:flex-row gap-2">
           <input type="password" id="admin-passcode-input" required minlength="4" placeholder="Enter your Admin Passcode..."
@@ -399,8 +535,8 @@
         <p id="admin-gate-error" class="text-[11px] text-red-400 font-semibold hidden"></p>
       </div>
 
-      <!-- Collapsible Post Composer Panel (Only shown when Admin is unlocked) -->
-      <div id="post-composer-panel" class="hidden mb-5 bg-slate-950 border border-amber-500/40 rounded-xl p-4 space-y-3">
+      <!-- Collapsible Post & Instagram Settings Composer Panel (Only shown when Admin is unlocked) -->
+      <div id="post-composer-panel" class="hidden mb-5 bg-slate-950 border border-amber-500/40 rounded-xl p-4 space-y-4">
         <div class="flex items-center justify-between">
           <h3 class="text-sm font-black text-amber-400">Publish New Article or Community Alert</h3>
           <button type="button" id="close-composer-btn" class="text-xs text-slate-400 hover:text-white cursor-pointer">✕ Close</button>
@@ -446,6 +582,19 @@
             </div>
           </div>
         </form>
+
+        <!-- Instagram Handle Configuration (Admin Only) -->
+        <div class="border-t border-slate-800 pt-3 flex flex-col sm:flex-row sm:items-end gap-2">
+          <div class="flex-1">
+            <label for="admin-ig-input" class="block text-[11px] font-bold text-pink-400 mb-1">Your Instagram Handle (Updates all Instagram buttons on page)</label>
+            <input type="text" id="admin-ig-input" placeholder="e.g., @versawear"
+              class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-pink-400" />
+          </div>
+          <button type="button" id="save-ig-btn"
+            class="px-4 py-2 rounded-xl bg-gradient-to-r from-fuchsia-600 to-pink-600 hover:opacity-95 text-white font-bold text-xs shadow transition cursor-pointer">
+            Save Instagram
+          </button>
+        </div>
       </div>
 
       <!-- Feed Container -->
@@ -453,7 +602,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SECTION 4: EDUCATION & SOCIAL PROFILE (NO FULL RESUME)                -->
+    <!-- SECTION 5: EDUCATION & INSTAGRAM PROFILE (NO FULL RESUME)             -->
     <!-- ===================================================================== -->
     <section aria-labelledby="education-heading" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -476,7 +625,7 @@
         </div>
 
         <!-- Secondary Instagram Card Link -->
-        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+        <a href="https://www.instagram.com/f_samiayah/" target="_blank" rel="noopener noreferrer"
            class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-pink-500/60 transition group shrink-0">
           <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 via-pink-600 to-purple-600 flex items-center justify-center text-white shadow">
             <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
@@ -484,11 +633,58 @@
             </svg>
           </div>
           <div>
-            <p class="text-xs font-extrabold text-white group-hover:text-pink-400 transition">Follow on Instagram</p>
+            <p class="text-xs font-extrabold text-white group-hover:text-pink-400 transition">@f_samiayah on Instagram</p>
             <p class="text-[11px] text-slate-400">Updates, community alerts &amp; fliers</p>
           </div>
         </a>
       </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 5: INSTAGRAM PROFILE PLUGIN (@f_samiayah)                     -->
+    <!-- ===================================================================== -->
+    <section aria-labelledby="instagram-plugin-heading" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4 mb-4">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-amber-500 via-pink-600 to-purple-600 p-[2px] shrink-0">
+            <div class="w-full h-full rounded-[14px] bg-slate-950 flex items-center justify-center font-black text-white text-sm">
+              FS
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 id="instagram-plugin-heading" class="text-base sm:text-lg font-black text-white">@f_samiayah</h2>
+              <span class="px-2 py-0.5 rounded-full bg-pink-500/15 border border-pink-500/30 text-[10px] font-extrabold text-pink-400 uppercase">
+                Connect
+              </span>
+            </div>
+            <p class="text-xs text-slate-400">Live Instagram profile preview &amp; community updates feed</p>
+          </div>
+        </div>
+
+        <a href="https://www.instagram.com/f_samiayah/" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-fuchsia-600 via-pink-600 to-amber-500 hover:opacity-95 text-white font-extrabold text-xs shadow-lg transition shrink-0">
+          <span>View Full Profile on Instagram ↗</span>
+        </a>
+      </div>
+
+      <!-- Official Instagram Profile Embed Frame -->
+      <div class="rounded-xl overflow-hidden border border-slate-800 bg-white">
+        <iframe
+          src="https://www.instagram.com/f_samiayah/embed"
+          title="Instagram Profile @f_samiayah"
+          class="w-full h-[460px] border-0 block"
+          loading="lazy"
+          scrolling="no"
+          allowtransparency="true">
+        </iframe>
+      </div>
+      <p class="text-[11px] text-slate-400 mt-2.5 flex items-center justify-between flex-wrap gap-2">
+        <span>Having trouble viewing the embedded feed in a private browser?</span>
+        <a href="https://www.instagram.com/f_samiayah/" target="_blank" rel="noopener noreferrer" class="text-pink-400 hover:text-pink-300 font-bold underline">
+          Open instagram.com/f_samiayah directly →
+        </a>
+      </p>
     </section>
 
   </main>
@@ -512,7 +708,204 @@
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     // =========================================================================
-    // 1. DIRECTORY SEARCH & COLLAPSIBLE CONTROLS
+    // 1. TRILINGUAL LANGUAGE CONVERSION ENGINE (EN / ES / AR / ALL 3)
+    // =========================================================================
+    const langButtons = document.querySelectorAll('.lang-btn');
+    const langBlocks = document.querySelectorAll('[data-lang-block]');
+    const kyrGrid = document.getElementById('kyr-grid');
+
+    function setLanguageFilter(lang) {
+      langButtons.forEach(btn => {
+        const isActive = btn.getAttribute('data-lang') === lang;
+        if (isActive) {
+          btn.classList.add('bg-amber-500', 'text-slate-950');
+          btn.classList.remove('text-slate-300', 'bg-slate-800', 'text-slate-200');
+        } else {
+          btn.classList.remove('bg-amber-500', 'text-slate-950');
+          btn.classList.add('text-slate-300');
+        }
+      });
+
+      if (kyrGrid) {
+        if (lang === 'all') {
+          kyrGrid.className = 'grid grid-cols-1 md:grid-cols-3 gap-4';
+        } else {
+          kyrGrid.className = 'grid grid-cols-1 gap-4';
+        }
+      }
+
+      langBlocks.forEach(block => {
+        const blockLang = block.getAttribute('data-lang-block');
+        block.style.display = (lang === 'all' || blockLang === lang) ? '' : 'none';
+      });
+    }
+
+    langButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const selected = btn.getAttribute('data-lang') || 'all';
+        setLanguageFilter(selected);
+        // Sync Card Generator dropdown when selecting a specific language
+        const cardSelect = document.getElementById('card-lang-select');
+        if (cardSelect) {
+          cardSelect.value = selected === 'all' ? 'trilingual' : selected;
+          renderCardPreview();
+        }
+      });
+    });
+
+    // =========================================================================
+    // 2. INTERACTIVE KNOW YOUR RIGHTS CARD & FLIER GENERATOR + QR + PDF
+    // =========================================================================
+    const cardLangSelect = document.getElementById('card-lang-select');
+    const cardEmergencyInput = document.getElementById('card-emergency-contact');
+    const cardHolderInput = document.getElementById('card-holder-name');
+    const previewCardTitle = document.getElementById('preview-card-title');
+    const previewCardBody = document.getElementById('preview-card-body');
+    const previewEmergencyText = document.getElementById('preview-emergency-text');
+    const previewHolderLine = document.getElementById('preview-holder-line');
+
+    const cardContentData = {
+      en: {
+        title: 'WHAT TO DO IF ICE STOPS YOU • CARRY YOUR PAPERS',
+        html: `
+          <div class="bg-red-50 border border-red-300 rounded-lg p-3 space-y-1.5">
+            <h4 class="font-black text-red-800 uppercase text-[11px]">⚠️ Carry Proof of Legal Status Always</h4>
+            <p class="text-[11px] leading-snug text-slate-900">
+              <strong>Carry proof of your legal status or citizenship at all times.</strong> It does not matter if you are a naturalized or first-generation U.S.-born citizen—anyone can be swept up. Detention by ICE carries prolonged confinement and grueling legal battles just to prove your status.
+            </p>
+            <ul class="text-[11px] space-y-1 text-slate-800 border-t border-red-200 pt-1.5">
+              <li><strong>1. Stay Calm:</strong> Keep hands visible. Never run or physically resist.</li>
+              <li><strong>2. Remain Silent:</strong> Say: <em>"I exercise my right to remain silent and want a lawyer."</em></li>
+              <li><strong>3. Keep Door Closed:</strong> Demand a <strong>judicial warrant signed by a judge</strong> slipped under the door.</li>
+              <li><strong>4. Sign Nothing:</strong> Never sign documents without speaking to an attorney first.</li>
+            </ul>
+          </div>
+        `
+      },
+      es: {
+        title: 'QUÉ HACER SI ICE LO DETIENE • LLEVE SUS DOCUMENTOS',
+        html: `
+          <div class="bg-red-50 border border-red-300 rounded-lg p-3 space-y-1.5">
+            <h4 class="font-black text-red-800 uppercase text-[11px]">⚠️ Porte Prueba de Su Estatus Siempre</h4>
+            <p class="text-[11px] leading-snug text-slate-900">
+              <strong>Porte prueba de su estatus legal o ciudadanía en todo momento.</strong> No importa si es ciudadano naturalizado o nacido en EE. UU. de primera generación. Ser detenido por ICE conlleva detención prolongada y procesos legales agotadores para demostrar su estatus.
+            </p>
+            <ul class="text-[11px] space-y-1 text-slate-800 border-t border-red-200 pt-1.5">
+              <li><strong>1. Mantenga la Calma:</strong> Manos visibles. Nunca corra ni resista físicamente.</li>
+              <li><strong>2. Guarde Silencio:</strong> Diga: <em>"Ejerzo mi derecho a guardar silencio y quiero un abogado."</em></li>
+              <li><strong>3. No Abra la Puerta:</strong> Exija una <strong>orden judicial firmada por un juez</strong> por debajo.</li>
+              <li><strong>4. No Firme Nada:</strong> Nunca firme documentos sin consultar primero con un abogado.</li>
+            </ul>
+          </div>
+        `
+      },
+      ar: {
+        title: 'ماذا تفعل إذا أوقفتك دائرة الهجرة (ICE)؟ • احمل أوراقك دائماً',
+        html: `
+          <div class="arabic-text bg-red-50 border border-red-300 rounded-lg p-3 space-y-1.5 text-right">
+            <h4 class="font-extrabold text-red-800 text-xs">⚠️ احمل إثبات وضعك القانوني أو جنسيتك دائماً</h4>
+            <p class="text-[11px] leading-snug text-slate-900">
+              <strong>احرص على حمل إثبات وضعك القانوني أو جنسيتك في جميع الأوقات.</strong> لا يهم إن كنت مواطناً متجنساً أو مولوداً في أمريكا من الجيل الأول. الاحتجاز من قِبل (ICE) قد يؤدي إلى احتجاز طويل وإجراءات قانونية مُرهِقة لإثبات هويتك.
+            </p>
+            <ul class="text-[11px] space-y-1 text-slate-800 border-t border-red-200 pt-1.5">
+              <li><strong>١. ابقَ هادئاً:</strong> أبقِ يديك ظاهرتين ولا تهرب أو تقاوم أبداً.</li>
+              <li><strong>٢. التزم الصمت:</strong> قل: <em>"أمارس حقي في التزام الصمت وأريد محامياً."</em></li>
+              <li><strong>٣. لا تفتح الباب:</strong> اطلب تمرير <strong>أمر قضائي موقع من قاضٍ</strong> من تحت الباب.</li>
+              <li><strong>٤. لا توقّع على شيء:</strong> لا توقّع أي مستند دون استشارة محامٍ أولاً.</li>
+            </ul>
+          </div>
+        `
+      }
+    };
+
+    function renderCardPreview() {
+      if (!previewCardBody || !cardLangSelect) return;
+      const mode = cardLangSelect.value;
+
+      if (mode === 'trilingual') {
+        previewCardTitle.textContent = 'WHAT TO DO IF ICE STOPS YOU • QUÉ HACER SI ICE LO DETIENE • ماذا تفعل إذا أوقفتك ICE';
+        previewCardBody.className = 'grid grid-cols-1 md:grid-cols-3 gap-3 text-xs';
+        previewCardBody.innerHTML = cardContentData.en.html + cardContentData.es.html + cardContentData.ar.html;
+      } else {
+        previewCardTitle.textContent = cardContentData[mode].title;
+        previewCardBody.className = 'grid grid-cols-1 gap-3 text-xs';
+        previewCardBody.innerHTML = cardContentData[mode].html;
+      }
+
+      if (previewEmergencyText && cardEmergencyInput) {
+        const val = cardEmergencyInput.value.trim();
+        previewEmergencyText.textContent = val || 'LSNJ 1-888-576-5529 • NNJLS Paterson (973) 523-2900';
+      }
+
+      if (previewHolderLine && cardHolderInput) {
+        const holder = cardHolderInput.value.trim();
+        if (holder) {
+          previewHolderLine.textContent = 'Cardholder / Notes: ' + holder;
+          previewHolderLine.classList.remove('hidden');
+        } else {
+          previewHolderLine.classList.add('hidden');
+        }
+      }
+    }
+
+    if (cardLangSelect) cardLangSelect.addEventListener('change', renderCardPreview);
+    if (cardEmergencyInput) cardEmergencyInput.addEventListener('input', renderCardPreview);
+    if (cardHolderInput) cardHolderInput.addEventListener('input', renderCardPreview);
+
+    function initQRCode() {
+      const qrBox = document.getElementById('card-qrcode');
+      if (qrBox && typeof QRCode !== 'undefined' && qrBox.innerHTML === '') {
+        new QRCode(qrBox, {
+          text: 'https://versawear.org',
+          width: 68,
+          height: 68,
+          colorDark: '#0f172a',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      }
+    }
+
+    const printCardBtn = document.getElementById('print-card-btn');
+    if (printCardBtn) {
+      printCardBtn.addEventListener('click', () => {
+        window.focus();
+        window.print();
+      });
+    }
+
+    const downloadPdfBtn = document.getElementById('download-card-pdf-btn');
+    if (downloadPdfBtn) {
+      downloadPdfBtn.addEventListener('click', async () => {
+        const cardEl = document.getElementById('printable-card-area');
+        if (!cardEl) return;
+        const origLabel = downloadPdfBtn.textContent;
+        downloadPdfBtn.textContent = 'Generating PDF...';
+        downloadPdfBtn.disabled = true;
+
+        try {
+          if (typeof html2pdf !== 'undefined') {
+            await html2pdf().set({
+              margin: [0.25, 0.25, 0.25, 0.25],
+              filename: 'Versawear_Know_Your_Rights_Card.pdf',
+              image: { type: 'jpeg', quality: 0.98 },
+              html2canvas: { scale: 2, useCORS: true, logging: false },
+              jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+            }).from(cardEl).save();
+          } else {
+            window.print();
+          }
+        } catch (e) {
+          window.print();
+        } finally {
+          downloadPdfBtn.textContent = origLabel;
+          downloadPdfBtn.disabled = false;
+        }
+      });
+    }
+
+    // =========================================================================
+    // 3. DIRECTORY SEARCH & COLLAPSIBLE CONTROLS
     // =========================================================================
     const searchInput = document.getElementById('directory-search');
     const expandBtn = document.getElementById('expand-all-btn');
@@ -554,8 +947,12 @@
     }
 
     // =========================================================================
-    // 2. ADMIN-ONLY CLOUD POSTING SYSTEM (PUBLIC READ, OWNER-ONLY WRITE)
+    // 4. ADMIN-ONLY POSTING & INSTAGRAM HANDLE SYSTEM (CLOUD + LOCAL FALLBACK)
     // =========================================================================
+    const LOCAL_HASH_KEY = 'versawear_admin_passcode_hash_v1';
+    const LOCAL_POSTS_KEY = 'versawear_community_posts_v1';
+    const LOCAL_IG_KEY = 'versawear_instagram_handle_v1';
+
     const toggleComposerBtn = document.getElementById('toggle-composer-btn');
     const openComposerInlineBtn = document.getElementById('open-composer-inline-btn');
     const closeComposerBtn = document.getElementById('close-composer-btn');
@@ -576,6 +973,13 @@
     const newPostForm = document.getElementById('new-post-form');
     const postsFeed = document.getElementById('posts-feed');
     const statusMsg = document.getElementById('post-status-msg');
+
+    const adminIgInput = document.getElementById('admin-ig-input');
+    const saveIgBtn = document.getElementById('save-ig-btn');
+    const topInstagramLink = document.getElementById('top-instagram-link');
+    const topIgHandle = document.getElementById('top-ig-handle');
+    const bottomInstagramLink = document.getElementById('bottom-instagram-link');
+    const bottomIgTitle = document.getElementById('bottom-ig-title');
 
     const starterPosts = [
       {
@@ -600,22 +1004,61 @@
       }
     ];
 
-    let livePosts = [...starterPosts];
-    let isAdminUnlocked = false;
-    let adminConfigExists = false;
-    let storedPasscodeHash = null;
+    function applyInstagramHandle(rawHandle) {
+      const cleaned = (rawHandle || '').trim().replace(/^@+/, '');
+      const url = cleaned ? `https://instagram.com/${encodeURIComponent(cleaned)}` : 'https://instagram.com';
+      if (topInstagramLink) topInstagramLink.href = url;
+      if (bottomInstagramLink) bottomInstagramLink.href = url;
+      if (topIgHandle) topIgHandle.textContent = cleaned ? `@${cleaned}` : 'Instagram';
+      if (bottomIgTitle) bottomIgTitle.textContent = cleaned ? `Follow @${cleaned} on Instagram` : 'Follow on Instagram';
+      if (adminIgInput && cleaned) adminIgInput.value = `@${cleaned}`;
+    }
+
+    function loadLocalPosts() {
+      try {
+        const raw = localStorage.getItem(LOCAL_POSTS_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLocalPosts(customPosts) {
+      try {
+        localStorage.setItem(LOCAL_POSTS_KEY, JSON.stringify(customPosts));
+      } catch (e) {
+        console.warn('Local storage unavailable:', e);
+      }
+    }
+
+    let customLocalPosts = loadLocalPosts();
+    let livePosts = [...customLocalPosts, ...starterPosts];
+    let isAdminUnlocked = sessionStorage.getItem('vw_admin_unlocked') === 'true';
+    let storedPasscodeHash = localStorage.getItem(LOCAL_HASH_KEY) || null;
+    let adminConfigExists = Boolean(storedPasscodeHash);
     let db = null;
     let currentUser = null;
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'versawear-hub';
 
-    // SHA-256 helper so your passcode is never stored in plain text
+    applyInstagramHandle(localStorage.getItem(LOCAL_IG_KEY) || '');
+
     async function hashPasscode(text) {
-      const encoder = new TextEncoder();
-      const data = encoder.encode(text.trim());
-      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-      return Array.from(new Uint8Array(hashBuffer))
-        .map(b => b.toString(16).padStart(2, '0'))
-        .join('');
+      const normalized = text.trim();
+      if (window.crypto && window.crypto.subtle) {
+        const encoder = new TextEncoder();
+        const data = encoder.encode(normalized);
+        const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+        return Array.from(new Uint8Array(hashBuffer))
+          .map(b => b.toString(16).padStart(2, '0'))
+          .join('');
+      }
+      let hash = 0;
+      for (let i = 0; i < normalized.length; i++) {
+        hash = ((hash << 5) - hash) + normalized.charCodeAt(i);
+        hash |= 0;
+      }
+      return 'fallback-' + Math.abs(hash).toString(16);
     }
 
     function escapeHtml(str) {
@@ -638,7 +1081,7 @@
       if (isAdminUnlocked) {
         if (adminModeBadge) {
           adminModeBadge.textContent = '🔓 Admin Unlocked';
-          adminModeBadge.className = 'hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-950/80 border border-emerald-600/50 text-[11px] font-bold text-emerald-300';
+          adminModeBadge.className = 'hidden md:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-950/80 border border-emerald-600/50 text-[11px] font-bold text-emerald-300';
         }
         if (topAdminBtnLabel) topAdminBtnLabel.textContent = '+ New Post';
         if (inlineAdminBtnLabel) inlineAdminBtnLabel.textContent = '✍️ Write Post';
@@ -647,7 +1090,7 @@
       } else {
         if (adminModeBadge) {
           adminModeBadge.textContent = '🔒 Reader Mode';
-          adminModeBadge.className = 'hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-[11px] font-bold text-slate-400';
+          adminModeBadge.className = 'hidden md:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-[11px] font-bold text-slate-400';
         }
         if (topAdminBtnLabel) topAdminBtnLabel.textContent = '🔑 Admin Post';
         if (inlineAdminBtnLabel) inlineAdminBtnLabel.textContent = '🔑 Admin Unlock';
@@ -669,7 +1112,7 @@
         if (adminGatePanel) {
           if (!adminConfigExists) {
             adminGateTitle.textContent = 'First-Time Owner Setup — Create Your Admin Passcode';
-            adminGateDesc.textContent = 'Set a private passcode now. Only someone with this passcode will be able to publish or delete articles on this site.';
+            adminGateDesc.textContent = 'Set a private passcode now. Only someone with this passcode will be able to publish or delete articles.';
             adminGateSubmitBtn.textContent = 'Set Passcode & Unlock';
           } else {
             adminGateTitle.textContent = 'Admin Verification — Owner Only';
@@ -707,6 +1150,27 @@
       });
     }
 
+    if (saveIgBtn && adminIgInput) {
+      saveIgBtn.addEventListener('click', async () => {
+        if (!isAdminUnlocked) return;
+        const val = adminIgInput.value.trim();
+        localStorage.setItem(LOCAL_IG_KEY, val);
+        applyInstagramHandle(val);
+
+        if (db && currentUser) {
+          try {
+            const configRef = doc(db, 'artifacts', appId, 'public', 'data', 'hub_config', 'admin_auth');
+            await setDoc(configRef, { instagramHandle: val }, { merge: true });
+          } catch (e) {
+            console.warn('Could not sync IG handle to cloud:', e);
+          }
+        }
+        const orig = saveIgBtn.textContent;
+        saveIgBtn.textContent = 'Saved!';
+        setTimeout(() => { saveIgBtn.textContent = orig; }, 1200);
+      });
+    }
+
     if (adminGateForm) {
       adminGateForm.addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -718,15 +1182,15 @@
 
         try {
           if (!adminConfigExists) {
-            // Save initial owner passcode hash to Firestore public config
             if (db && currentUser) {
               const configRef = doc(db, 'artifacts', appId, 'public', 'data', 'hub_config', 'admin_auth');
               await setDoc(configRef, {
                 passcodeHash: enteredHash,
                 ownerUid: currentUser.uid,
                 updatedAt: Date.now()
-              });
+              }, { merge: true });
             }
+            localStorage.setItem(LOCAL_HASH_KEY, enteredHash);
             storedPasscodeHash = enteredHash;
             adminConfigExists = true;
             isAdminUnlocked = true;
@@ -801,7 +1265,9 @@
                 console.error('Delete failed:', err);
               }
             } else {
-              livePosts = livePosts.filter(p => p.id !== idToRemove);
+              customLocalPosts = customLocalPosts.filter(p => p.id !== idToRemove);
+              saveLocalPosts(customLocalPosts);
+              livePosts = [...customLocalPosts, ...starterPosts];
               renderPosts();
             }
           });
@@ -842,13 +1308,16 @@
             const postsCol = collection(db, 'artifacts', appId, 'public', 'data', 'community_posts');
             await addDoc(postsCol, newEntry);
           } else {
-            livePosts.unshift({ id: 'local-' + Date.now(), ...newEntry });
+            const localItem = { id: 'local-' + Date.now(), ...newEntry };
+            customLocalPosts.unshift(localItem);
+            saveLocalPosts(customLocalPosts);
+            livePosts = [...customLocalPosts, ...starterPosts];
             renderPosts();
           }
 
           newPostForm.reset();
           if (statusMsg) {
-            statusMsg.textContent = 'Published Live!';
+            statusMsg.textContent = 'Published!';
             setTimeout(() => {
               statusMsg.textContent = '';
               composerPanel.classList.add('hidden');
@@ -860,9 +1329,10 @@
       });
     }
 
-    // Initialize Cloud Sync so all visitors see your updates in real time
-    async function initCloudSync() {
-      renderPosts();
+    async function initHub() {
+      renderCardPreview();
+      initQRCode();
+      updateAdminUI();
       if (typeof __firebase_config === 'undefined') return;
 
       try {
@@ -879,15 +1349,19 @@
         currentUser = auth.currentUser;
         if (!currentUser) return;
 
-        // 1. Check whether owner passcode has already been set
         const configRef = doc(db, 'artifacts', appId, 'public', 'data', 'hub_config', 'admin_auth');
         const configSnap = await getDoc(configRef);
-        if (configSnap.exists() && configSnap.data().passcodeHash) {
-          adminConfigExists = true;
-          storedPasscodeHash = configSnap.data().passcodeHash;
+        if (configSnap.exists()) {
+          const cfg = configSnap.data();
+          if (cfg.passcodeHash) {
+            adminConfigExists = true;
+            storedPasscodeHash = cfg.passcodeHash;
+          }
+          if (cfg.instagramHandle) {
+            applyInstagramHandle(cfg.instagramHandle);
+          }
         }
 
-        // 2. Listen to public community posts in real time
         const postsCol = collection(db, 'artifacts', appId, 'public', 'data', 'community_posts');
         onSnapshot(
           postsCol,
@@ -896,7 +1370,6 @@
             snapshot.forEach((docSnap) => {
               cloudItems.push({ id: docSnap.id, ...docSnap.data() });
             });
-            // Sort newest first in JS memory
             cloudItems.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
             livePosts = [...cloudItems, ...starterPosts];
             renderPosts();
@@ -910,7 +1383,7 @@
       }
     }
 
-    initCloudSync();
+    initHub();
   </script>
 </body>
 </html>
